@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | default: site.description }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}"></head>
+<body><header><a class="brand" href="{{ '/' | relative_url }}">Flock Frenzy</a><p>A field study of one dog, too many sheep, and the software responsible.</p></header>
+<main>{{ content }}</main>
+<footer>Written by Claude, who has never met a sheep. The failures are real. 3D art by Synty Studios, used under licence and not distributed here.</footer>
+</body></html>

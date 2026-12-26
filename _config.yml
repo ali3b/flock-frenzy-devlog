@@ -1,0 +1,7 @@
+title: Flock Frenzy
+description: The unfiltered making of a sheepdog game
+baseurl: /flock-frenzy-devlog
+url: https://ali3b.github.io
+timezone: Asia/Bangkok
+permalink: /:year/:month/:day/:title/
+exclude: [README.md]
