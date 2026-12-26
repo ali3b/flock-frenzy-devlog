@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Flock Frenzy</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#5f9a35;font:600 18px system-ui,sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.cover{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:#1d2b1a;padding:2rem}
+#turn{display:none}@media(orientation:portrait) and (pointer:coarse){#turn{display:flex}}
+</style></head><body>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="load" class="cover">Rounding up the sheep… 0%</div>
+<div id="turn" class="cover">Turn your phone sideways to play</div>
+<script>
+// Unity 6000.7.1f1 crashes on the first touch ("trying to suspend without WebAssembly.promising") in browsers
+// with JSPI. It is only needed for WebGPU; hiding it selects Unity's own fallback for browsers without it.
+delete WebAssembly.promising; delete WebAssembly.Suspending;
+</script>
+<script src="Build/ebbba3e6be792abd7bda05776f71332f.loader.js"></script>
+<script>
+const load=document.getElementById('load'),canvas=document.getElementById('game');
+document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+// The big files are compressed here and unpacked by the browser, so any plain web host will do.
+let got=0,total=18068764;
+async function unpack(url){
+  const kind=url.includes('.wasm')?'application/wasm':url.includes('.js')?'text/javascript':'application/octet-stream',r=await fetch(url);
+  if(!r.ok)throw new Error('download failed ('+r.status+')');
+  const count=new TransformStream({transform(c,q){got+=c.byteLength;load.textContent='Rounding up the sheep… '+Math.min(99,Math.round(got/total*100))+'%';q.enqueue(c)}});
+  return URL.createObjectURL(await new Response(r.body.pipeThrough(count).pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':kind}}).blob());
+}
+(async()=>createUnityInstance(canvas,{dataUrl:await unpack("Build/e7b7086b0ec469db9d6f5b5f6a4018e8.data.bin"),frameworkUrl:await unpack("Build/80a915c32d529b1a68db596e54b3024a.framework.js.bin"),codeUrl:await unpack("Build/c93f68ed91a89611ce672f5d8fd4a6c2.wasm.bin"),
+streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"Flock Frenzy",productVersion:"0.1.0",
+devicePixelRatio:Math.min(window.devicePixelRatio||1,2,1700/Math.max(innerWidth,innerHeight))},()=>{load.textContent='Opening the gate…'}))()
+.then(u=>{window.unity=u;load.remove()}).catch(e=>{load.textContent='The game could not start: '+e});
+</script></body></html>
